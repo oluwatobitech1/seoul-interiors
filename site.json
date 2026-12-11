@@ -1,0 +1,11 @@
+{
+  "title": "Seoul Interiors",
+  "description": "Explore Seoul Interiors’ Nigerian design services and project gallery, book consultations, submit enquiries, and manage demo content through a local admin dashboard.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
