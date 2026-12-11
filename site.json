@@ -1,8 +1,14 @@
 {
   "title": "Seoul Interiors",
-  "description": "Explore Seoul Interiors’ Nigerian design services and project gallery, book consultations, submit enquiries, and manage demo content through a local admin dashboard.",
+  "description": "Interior design, furnishing and finishing in Lokoja, Nigeria. Explore our services and projects, and book a consultation with Seoul Interiors.",
   "robots": {
     "index": true
+  },
+  "openGraph": {
+    "image": "https://seoul-interiors.vercel.app/share-image.jpg"
+  },
+  "customScripts": {
+    "headEnd": "<meta property=\"og:type\" content=\"website\" /><meta property=\"og:url\" content=\"https://seoul-interiors.vercel.app/\" /><meta property=\"og:site_name\" content=\"Seoul Interiors\" /><meta property=\"og:image:width\" content=\"1200\" /><meta property=\"og:image:height\" content=\"630\" /><link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />"
   },
   "accessibility": {
     "addBypassLinks": false,
