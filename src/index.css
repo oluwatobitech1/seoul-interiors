@@ -293,7 +293,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
 .footer address span { line-height: 1.7; color: var(--ink-soft); }
 .footer-bottom { border-top: 1px solid var(--line); display: flex; justify-content: space-between; padding-block: 25px; color: var(--ink-soft); font-size: 10px; }
 .footer-bottom div { display: flex; gap: 25px; }
-.floating-contact { position: fixed; z-index: 70; right: 24px; bottom: 24px; }
+.floating-contact { position: fixed; z-index: 70; right: 24px; bottom: 24px; pointer-events: none; }
+.floating-contact .floating-button, .floating-contact .contact-panel.open { pointer-events: auto; }
 .floating-button { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--espresso); box-shadow: 0 12px 35px rgba(41,37,34,.25); margin-left: auto; }
 .floating-button:hover { background: var(--gold); transform: translateY(-3px); }
 .contact-panel { width: min(370px, calc(100vw - 32px)); max-height: min(650px, 75vh); overflow-y: auto; background: var(--surface); box-shadow: 0 25px 80px rgba(41,37,34,.22); border: 1px solid var(--line); margin-bottom: 14px; transform: translateY(20px) scale(.96); transform-origin: bottom right; opacity: 0; visibility: hidden; transition: .3s; }
@@ -316,7 +317,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shado
 .messages .user { background: var(--beige); color: #292522; align-self: flex-end; }
 .prompts { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0; }
 .prompts button { border: 1px solid var(--line); padding: 6px 8px; font-size: 8px; color: var(--espresso); }
-.cookie-banner { position: fixed; z-index: 65; right: 98px; bottom: 24px; width: min(410px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 60px rgba(41,37,34,.15); padding: 22px; }
+.cookie-banner { position: fixed; z-index: 75; right: 98px; bottom: 24px; width: min(410px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 60px rgba(41,37,34,.15); padding: 22px; }
 .cookie-banner strong { font: 600 24px "Cormorant Garamond", serif; }
 .cookie-banner > p { font-size: 10px; line-height: 1.6; color: var(--ink-soft); margin: 7px 0 15px; }
 .cookie-banner > div { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }

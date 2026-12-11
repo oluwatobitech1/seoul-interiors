@@ -322,9 +322,9 @@ function FloatingContact() {
 }
 
 function CookieConsent() {
-  const [visible, setVisible] = useState(() => !localStorage.getItem("seoul-cookie"));
+  const [visible, setVisible] = useState(() => { try { return !localStorage.getItem("seoul-cookie"); } catch { return true; } });
   const [manage, setManage] = useState(false);
-  const save = (value: string) => { localStorage.setItem("seoul-cookie", value); setVisible(false); };
+  const save = (value: string) => { setVisible(false); try { localStorage.setItem("seoul-cookie", value); } catch {} };
   if (!visible) return null;
   return (
     <div className="cookie-banner">
