@@ -27,6 +27,7 @@ import {
   Moon,
   Pencil,
   Phone,
+  Play,
   Plus,
   Search,
   Settings,
@@ -36,6 +37,7 @@ import {
 } from "lucide-react";
 import { CSSProperties, FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { contact, faqs, projects as initialProjects, services as initialServices } from "./data";
+import { videos, type ProjectVideo } from "./videos";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -173,6 +175,7 @@ function Header() {
     { desktop: "About", mobile: "About Us", path: "/about" },
     { desktop: "Services", mobile: "Services", path: "/services" },
     { desktop: "Projects", mobile: "Our Projects", path: "/projects" },
+    { desktop: "Videos", mobile: "Project Videos", path: "/videos" },
     { desktop: "FAQs", mobile: "FAQs", path: "/faqs" },
     { desktop: "Contact", mobile: "Contact Us", path: "/contact" },
   ];
@@ -274,7 +277,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-main shell">
         <div className="footer-brand"><Logo /><p>Thoughtful interior design, furnishing, installation and finishing for comfortable Nigerian spaces.</p></div>
-        <div><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/projects">Our Projects</Link><Link to="/faqs">FAQs</Link></div>
+        <div><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/projects">Our Projects</Link><Link to="/videos">Project Videos</Link><Link to="/faqs">FAQs</Link></div>
         <div><h3>Our Services</h3>{initialServices.map((s) => <Link key={s.slug} to={`/services/${s.slug}`}>{s.title}</Link>)}</div>
         <address><h3>Contact</h3><a href={contact.phoneLink}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a><span>{contact.address}</span></address>
       </div>
@@ -460,6 +463,14 @@ function Home() {
         <ArrowLink to="/projects">Explore the Portfolio</ArrowLink>
       </section>
 
+      {videos.length > 0 && (
+        <section className="section video-preview shell">
+          <SectionHead eyebrow="Work in motion" title="Watch Our Work" copy="Short videos from Seoul Interiors projects: installations, finishes and completed spaces." />
+          <VideoGrid items={videos.slice(0, 6)} />
+          <ArrowLink to="/videos">See All Project Videos</ArrowLink>
+        </section>
+      )}
+
       <section className="section values">
         <div className="shell"><SectionHead eyebrow="Why Seoul Interiors" title="Designed Around Your Lifestyle" />
           <div className="value-grid">{["Thoughtful Design Approach", "Attention to Detail", "Functional and Beautiful Spaces", "Quality Finishing", "Personalised Service", "Professional Project Coordination"].map((v, i) => <div className="value" key={v}><span>0{i + 1}</span><h3>{v}</h3><p>Every decision is considered in relation to your space, needs and agreed design direction.</p></div>)}</div>
@@ -524,6 +535,66 @@ function Projects() {
   return <><PageHero eyebrow="Portfolio" title="Our Projects" intro="Explore a curated portfolio of Seoul Interiors installation photography and illustrative interior studies. Verified site images are presented alongside catalogue-based references that show possible styling directions. Each entry is labelled carefully so inspiration is never misrepresented as a completed client project. Use the filters to browse by interior category." />
     <section className="section shell portfolio"><div className="filters" role="tablist" aria-label="Project categories">{categories.map((c) => <button role="tab" aria-selected={filter === c} className={filter === c ? "active" : ""} onClick={() => setFilter(c)} key={c}>{c}</button>)}</div>
       {filtered.length ? <div className="portfolio-grid">{filtered.map((p) => <Link key={p.slug} to={`/projects/${p.slug}`} className="portfolio-card"><img src={p.image} alt={p.alt} /><div><small>{p.category}</small><h2>{p.title}</h2><span>View project <ArrowRight size={16} /></span></div></Link>)}</div> : <div className="empty-state"><Filter /><h2>No examples in this category yet.</h2><p>New work can be published from the local admin demo.</p></div>}</section><CTA /></>;
+}
+
+function VideoGrid({ items }: { items: ProjectVideo[] }) {
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <>
+      <div className="video-grid">
+        {items.map((v, i) => (
+          <button key={v.slug} type="button" className={`video-card ${v.orientation === "landscape" ? "landscape" : ""}`} onClick={() => setActive(i)} aria-label={`Play video: ${v.title}`}>
+            {v.poster
+              ? <img loading="lazy" src={v.poster} alt="" />
+              : <video src={`${v.src}#t=0.5`} preload="metadata" muted playsInline tabIndex={-1} aria-hidden="true" />}
+            <span className="video-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
+            <div><small>{v.category}</small><h3>{v.title}</h3></div>
+          </button>
+        ))}
+      </div>
+      {active !== null && <VideoLightbox items={items} index={active} onChange={setActive} onClose={() => setActive(null)} />}
+    </>
+  );
+}
+
+function VideoLightbox({ items, index, onChange, onClose }: { items: ProjectVideo[]; index: number; onChange: (i: number) => void; onClose: () => void }) {
+  const video = items[index];
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const go = (step: number) => onChange((index + step + items.length) % items.length);
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  });
+  return (
+    <div className="lightbox video-lightbox" role="dialog" aria-modal="true" aria-label={video.title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <button ref={closeRef} className="video-close" onClick={onClose} aria-label="Close video"><X /></button>
+      {items.length > 1 && <button className="video-nav prev" onClick={() => go(-1)} aria-label="Previous video"><ChevronLeft /></button>}
+      <figure>
+        <video key={video.src} src={video.src} poster={video.poster} controls autoPlay playsInline />
+        <figcaption><small>{video.category} · {index + 1} / {items.length}</small><strong>{video.title}</strong>{video.description && <p>{video.description}</p>}</figcaption>
+      </figure>
+      {items.length > 1 && <button className="video-nav next" onClick={() => go(1)} aria-label="Next video"><ChevronRight /></button>}
+    </div>
+  );
+}
+
+function Videos() {
+  useDocumentMeta("Project Videos", "Watch videos of Seoul Interiors installations, finishes and completed interiors in Lokoja, Nigeria.");
+  const categories = ["All Videos", ...Array.from(new Set(videos.map((v) => v.category)))];
+  const [filter, setFilter] = useState("All Videos");
+  const filtered = filter === "All Videos" ? videos : videos.filter((v) => v.category === filter);
+  return <><PageHero eyebrow="Work in motion" title="Project Videos" intro="See Seoul Interiors at work. These videos show installations, finishing details and completed spaces from our projects, so you can judge the quality of the work before you book a consultation. Tap any video to play it, and use the arrows to move through the collection." />
+    <section className="section shell portfolio">
+      {videos.length > 0 && categories.length > 2 && <div className="filters" role="tablist" aria-label="Video categories">{categories.map((c) => <button role="tab" aria-selected={filter === c} className={filter === c ? "active" : ""} onClick={() => setFilter(c)} key={c}>{c}</button>)}</div>}
+      {filtered.length ? <VideoGrid key={filter} items={filtered} /> : <div className="empty-state"><Play /><h2>Project videos are coming soon.</h2><p>Check back shortly, or chat with us on WhatsApp to see recent work.</p></div>}
+    </section><CTA /></>;
 }
 
 function ProjectDetail() {
@@ -689,6 +760,7 @@ export const router = createBrowserRouter([
     { path: "services/:slug", Component: ServiceDetail },
     { path: "projects", Component: Projects },
     { path: "projects/:slug", Component: ProjectDetail },
+    { path: "videos", Component: Videos },
     { path: "contact", Component: Contact },
     { path: "faqs", Component: FAQs },
     { path: "privacy-policy", Component: () => <Legal type="privacy" /> },

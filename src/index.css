@@ -1007,3 +1007,41 @@ main, section, article, aside, nav, div { min-width: 0; }
   }
   .hero-image img { transform: scale(1.02); }
 }
+
+/* Project videos */
+.video-preview .arrow-link { margin-top: 44px; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.video-card { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--charcoal); text-align: left; padding: 0; border: 0; }
+.video-card img, .video-card video { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; pointer-events: none; }
+.video-card::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(41,37,34,.85)); pointer-events: none; }
+.video-card:hover img, .video-card:hover video { transform: scale(1.05); }
+.video-card > div { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; color: white; }
+.video-card small { text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; color: var(--beige); }
+.video-card h3 { font-size: 26px; line-height: 1.05; margin-top: 5px; color: white; }
+.video-play { position: absolute; z-index: 2; top: 50%; left: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: #68452f; box-shadow: 0 12px 30px rgba(0,0,0,.25); transition: transform .35s ease, background-color .35s ease; }
+.video-play svg { margin-left: 3px; }
+.video-card:hover .video-play { transform: scale(1.1); background: var(--gold); color: white; }
+.video-lightbox { padding: 60px 90px; }
+.video-lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
+.video-lightbox video { max-width: min(92vw, 1200px); max-height: 78vh; background: black; }
+.video-lightbox figcaption { color: white; text-align: center; max-width: 620px; }
+.video-lightbox figcaption small { display: block; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; color: var(--gold); margin-bottom: 4px; }
+.video-lightbox figcaption strong { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 600; }
+.video-lightbox figcaption p { font-size: 13px; color: rgba(255,255,255,.75); margin-top: 6px; line-height: 1.6; }
+.video-lightbox .video-close, .video-lightbox .video-nav { position: absolute; color: white; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.25); }
+.video-lightbox .video-close:hover, .video-lightbox .video-nav:hover { background: var(--gold); border-color: var(--gold); }
+.video-lightbox .video-close { top: 20px; right: 20px; left: auto; }
+.video-lightbox .video-nav { top: 50%; transform: translateY(-50%); }
+.video-lightbox .video-nav.prev { left: 20px; right: auto; }
+.video-lightbox .video-nav.next { right: 20px; left: auto; }
+@media (max-width: 560px) {
+  .video-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .video-card > div { left: 12px; right: 12px; bottom: 12px; }
+  .video-card h3 { font-size: 18px; }
+  .video-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .video-lightbox { padding: 70px 12px 90px; }
+  .video-lightbox video { max-height: 68vh; }
+  .video-lightbox .video-nav { top: auto; bottom: 20px; transform: none; }
+  .video-lightbox .video-nav.prev { left: calc(50% - 58px); }
+  .video-lightbox .video-nav.next { right: calc(50% - 58px); }
+}
